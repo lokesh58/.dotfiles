@@ -91,6 +91,11 @@
   },
   "cli_default_open_behavior": "new_window",
   "agent": {
+    "commit_message_model": {
+      "provider": "llama.cpp",
+      "model": "gemma-4-e4b-it-q4_k_m",
+      "enable_thinking": false,
+    },
     "threads_sidebar": {
       "position": "right",
     },
