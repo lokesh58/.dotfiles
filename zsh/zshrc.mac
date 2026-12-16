@@ -9,4 +9,8 @@ if [[ -z "$SSH_CONNECTION" ]]; then
 fi
 
 # Rust (rustup via Homebrew — keg-only, must add to PATH explicitly)
-export PATH="$(brew --prefix rustup)/bin:$PATH"
+_rustup_bin="$(brew --prefix rustup)/bin"
+if [ -d "$_rustup_bin" ] && [[ ":$PATH:" != *":$_rustup_bin:"* ]]; then
+    export PATH="$_rustup_bin:$PATH"
+fi
+unset _rustup_bin

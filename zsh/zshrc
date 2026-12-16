@@ -13,6 +13,12 @@ setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt INC_APPEND_HISTORY
 
+# Vi mode
+bindkey -v
+# Allow Backspace in vi insert mode to delete past the start of insertion (Neovim-like behavior)
+bindkey -M viins '^?' backward-delete-char  # DEL (modern terminals, e.g. WezTerm)
+bindkey -M viins '^H' backward-delete-char  # BS (older terminals / SSH fallback)
+
 # Aliases
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
@@ -49,6 +55,11 @@ if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
+# LM Studio CLI (lms)
+if [ -d "$HOME/.lmstudio/bin" ] && [[ ":$PATH:" != *":$HOME/.lmstudio/bin:"* ]]; then
+    export PATH="$PATH:$HOME/.lmstudio/bin"
+fi
+
 # Node (fnm)
 if command -v fnm &> /dev/null; then
     eval "$(fnm env --use-on-cd --shell zsh)"
@@ -68,8 +79,4 @@ fi
 if [ -f ~/.dotfiles/zsh/zshrc.local ]; then
     source ~/.dotfiles/zsh/zshrc.local
 fi
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/lokesh58/.lmstudio/bin"
-# End of LM Studio CLI section
 
