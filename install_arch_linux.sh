@@ -260,8 +260,7 @@ setup_research_knowledge() {
         return 1
     fi
     echo "Setting up research and knowledge base apps..."
-    sudo pacman -S --noconfirm --needed obsidian
-    paru -S --needed zotero-bin
+    sudo pacman -S --noconfirm --needed obsidian zotero
 }
 
 # Function to set up LM Studio
