@@ -26,18 +26,6 @@ ensure_config_dir() {
     fi
 }
 
-ensure_local_bin() {
-    if [ ! -d "$HOME/.local/bin" ]; then
-        mkdir -p "$HOME/.local/bin"
-    fi
-}
-
-ensure_systemd_user() {
-    if [ ! -d "$HOME/.config/systemd/user" ]; then
-        mkdir -p "$HOME/.config/systemd/user"
-    fi
-}
-
 create_symlink() {
     local src="$1"
     local dest="$2"
@@ -276,29 +264,14 @@ setup_research_knowledge() {
     paru -S --needed zotero-bin
 }
 
-# Function to set up llama.cpp server
-setup_llama_server() {
-    if ! ask_yes_no "Setup llama.cpp server?"; then
-        echo "Skipping llama.cpp server setup..."
+# Function to set up LM Studio
+setup_lm_studio() {
+    if ! ask_yes_no "Setup LM Studio?"; then
+        echo "Skipping LM Studio setup..."
         return 1
     fi
-    echo "Setting up llama.cpp server..."
-    # TODO: See if ggml-cuda can be made generic by offering a choice
-    sudo pacman -S --noconfirm --needed llama-cpp ggml-cuda curl jq
-
-    mkdir -p "$HOME/local-llms/gguf" # folder where server will look for models
-    chmod +x "$DOTFILES_DIR/llama-cpp/llama-preset-gen.sh"
-    chmod +x "$DOTFILES_DIR/llama-cpp/llama-idle-unloader.sh"
-    chmod +x "$DOTFILES_DIR/llama-cpp/run-llama-server.sh"
-    ensure_local_bin
-    create_symlink "$DOTFILES_DIR/llama-cpp/llama-preset-gen.sh" "$HOME/.local/bin/llama-preset-gen"
-    create_symlink "$DOTFILES_DIR/llama-cpp/llama-idle-unloader.sh" "$HOME/.local/bin/llama-idle-unloader"
-    create_symlink "$DOTFILES_DIR/llama-cpp/run-llama-server.sh" "$HOME/.local/bin/run-llama-server"
-    ensure_systemd_user
-    create_symlink "$DOTFILES_DIR/llama-cpp/llama-server.service" "$HOME/.config/systemd/user/llama-server.service"
-    systemctl --user daemon-reload
-    systemctl --user enable llama-server.service
-    systemctl --user restart llama-server.service
+    echo "Setting up LM Studio..."
+    paru -S --needed lmstudio-bin
 }
 
 # Function to set up gaming
@@ -332,7 +305,7 @@ main() {
     setup_opencode
     setup_essential_utility
     setup_research_knowledge
-    setup_llama_server
+    setup_lm_studio
     setup_gaming
     echo "Setup complete! Recommended to restart shell"
 }
