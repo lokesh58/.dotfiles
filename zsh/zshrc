@@ -18,6 +18,8 @@ bindkey -v
 # Allow Backspace in vi insert mode to delete past the start of insertion (Neovim-like behavior)
 bindkey -M viins '^?' backward-delete-char  # DEL (modern terminals, e.g. WezTerm)
 bindkey -M viins '^H' backward-delete-char  # BS (older terminals / SSH fallback)
+# Enable reverse history search in vi insert mode (keeps Ctrl+R as redo in normal mode)
+bindkey -M viins '^R' history-incremental-search-backward
 
 # Aliases
 alias ls='ls --color=auto'
