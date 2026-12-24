@@ -13,13 +13,18 @@ setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt INC_APPEND_HISTORY
 
-# Vi mode
-bindkey -v
-# Allow Backspace in vi insert mode to delete past the start of insertion (Neovim-like behavior)
-bindkey -M viins '^?' backward-delete-char  # DEL (modern terminals, e.g. WezTerm)
-bindkey -M viins '^H' backward-delete-char  # BS (older terminals / SSH fallback)
-# Enable reverse history search in vi insert mode (keeps Ctrl+R as redo in normal mode)
-bindkey -M viins '^R' history-incremental-search-backward
+# Keybindings (standard Emacs/Readline mode, overrides EDITOR=nvim auto-vi-mode)
+bindkey -e
+bindkey '^[[1;5D' backward-word       # Ctrl+Left
+bindkey '^[[1;5C' forward-word        # Ctrl+Right
+bindkey '^[[1;3D' backward-word       # Alt/Opt+Left
+bindkey '^[[1;3C' forward-word        # Alt/Opt+Right
+bindkey '^[[H'    beginning-of-line   # Home
+bindkey '^[OH'    beginning-of-line   # Home (application mode)
+bindkey '^[[F'    end-of-line         # End
+bindkey '^[OF'    end-of-line         # End (application mode)
+bindkey '^[[3~'   delete-char         # Delete
+bindkey '^U'      backward-kill-line  # Delete to start of line
 
 # Aliases
 alias ls='ls --color=auto'
