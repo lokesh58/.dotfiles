@@ -8,11 +8,6 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   "diff_view_style": "unified",
-  "language_models": {
-    "llama.cpp": {
-      "api_url": "http://localhost:9931",
-    },
-  },
   "agent_servers": {
     "Antigravity": {
       "default_config_options": {
