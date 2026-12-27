@@ -16,13 +16,16 @@
   "agent_servers": {
     "Antigravity": {
       "default_config_options": {
-        "mode": "auto"
+        "mode": "auto",
       },
       "type": "custom",
       "command": "agy",
       "args": ["acp"],
     },
     "OpenCode": {
+      "default_config_options": {
+        "model": "homelab/local/basalt/qwen4",
+      },
       "type": "custom",
       "command": "opencode",
       "args": ["acp"],
@@ -92,17 +95,18 @@
   "cli_default_open_behavior": "new_window",
   "agent": {
     "commit_message_model": {
-      "provider": "llama.cpp",
-      "model": "gemma-4-e4b-it-q4_k_m",
+      "provider": "lmstudio",
+      "model": "google/gemma-4-e4b",
       "enable_thinking": false,
     },
     "threads_sidebar": {
       "position": "right",
     },
     "default_model": {
-      "provider": "llama.cpp",
-      "model": "ornith-1.5-35b-a3b-q4_k_m",
-      "enable_thinking": false,
+      "effort": "medium",
+      "provider": "zed.dev",
+      "model": "gpt-6-luna",
+      "enable_thinking": true,
     },
     "auto_compact": {
       "threshold": "90%",
