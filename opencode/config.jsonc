@@ -1,4 +1,51 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "lmstudio/google/gemma-4-26b-a4b-qat"
+  "model": "homelab/local/basalt/qwen4",
+  "providers": {
+    "homelab": {
+      "name": "Homelab",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://llm.huakesh.dev/v1",
+      },
+      "models": {
+        "gemini/gemini-4-neon": {
+          "name": "Gemini 4 Neon",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image", "audio", "video", "pdf"],
+            "output": ["text"],
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536,
+          },
+        },
+        "local/basalt/qwen4": {
+          "name": "Qwen 4 (Basalt)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image", "video"],
+            "output": ["text"],
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768,
+          },
+        },
+        "local/basalt/gemma4": {
+          "name": "Gemma 4 (Basalt)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768,
+          },
+        },
+      },
+    },
+  },
 }
